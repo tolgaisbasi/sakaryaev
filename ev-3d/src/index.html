@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sakarya Evi — 3D gezinti</title>
+<style>
+:root{--ink:#1f2825;--ink2:#5d6863;--paper:#faf8f3;--line:#dcd8cd;--acc:#a8492a;--acc2:#f3e4dc}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}html,body{height:100%;overflow:hidden;background:#cfd8da;font:14px/1.4 "Avenir Next","Segoe UI",Roboto,system-ui,sans-serif;color:var(--ink)}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}canvas#c.drag{cursor:grabbing}canvas#c.measure{cursor:crosshair}
+.p{position:fixed;background:var(--paper);border-radius:12px;box-shadow:0 1px 2px #0002,0 8px 28px #0002}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:8px}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#modes{left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));display:flex;padding:5px;gap:3px}#modes button{padding:10px 18px;font-weight:600;white-space:nowrap}#modes button[aria-pressed=true]{background:var(--acc);color:#fff}
+#left{left:16px;top:16px;width:236px;max-height:calc(100% - 110px);display:flex;flex-direction:column;overflow:hidden}#left header{padding:13px 16px 11px;border-bottom:1px solid var(--line)}#left h1{font-size:17px;font-weight:700;letter-spacing:-.01em}#left header p{color:var(--ink2);font-size:12.5px}
+#list{overflow:auto;padding:8px;scrollbar-width:thin}#list h2{font-size:12px;font-weight:600;color:var(--ink2);padding:9px 8px 3px}#list button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:6px 8px}#list button span{color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}#list button:hover{background:#efebe1}#list button[aria-current=true]{background:var(--acc2);color:#7d3118;font-weight:600}
+#map{display:block;width:100%;border-bottom:1px solid var(--line);cursor:pointer;background:#f3f0e8}
+#right{right:16px;top:16px;width:232px;max-height:calc(100% - 32px);overflow:auto;scrollbar-width:thin}#right summary{padding:12px 16px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}#right summary::-webkit-details-marker{display:none}#right summary:after{content:"−";color:var(--ink2)}#right details:not([open]) summary:after{content:"+"}
+.s{padding:2px 16px 12px}.s label,.s .l{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:5px}.s output{font-weight:600;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--acc);height:22px}input[type=checkbox]{accent-color:var(--acc);width:17px;height:17px}.s label.c{padding:4px 0;margin:0;cursor:pointer}
+.seg{display:flex;background:#ece8de;border-radius:8px;padding:2px}.seg button{flex:1;padding:5px 4px;font-size:13px;border-radius:6px}.seg button[aria-pressed=true]{background:#fff;font-weight:600;box-shadow:0 1px 2px #0002}
+.sw{display:flex;gap:7px}.sw button{width:30px;height:30px;border-radius:50%;border:1px solid #0003}.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--acc)}
+.act{display:flex;gap:6px;padding:10px 16px 14px;border-top:1px solid var(--line)}.act button{flex:1;padding:8px 6px;background:#ece8de;font-size:13px;font-weight:600}.act button[aria-pressed=true]{background:var(--acc);color:#fff}
+#hint{left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));padding:8px 14px;font-size:13px;max-width:min(92vw,560px);text-align:center;transition:opacity .4s;pointer-events:none}#hint.off{opacity:0;pointer-events:none}
+.lab{position:fixed;left:0;top:0;pointer-events:none;background:#faf8f3ee;border-radius:7px;padding:3px 8px;font-size:12.5px;font-weight:600;white-space:nowrap;will-change:transform}.lab i{font-style:normal;font-weight:400;color:var(--ink2);margin-left:5px}.lab.m{background:var(--acc);color:#fff;font-size:14px}
+dialog{border:0;border-radius:14px;padding:0;width:min(640px,94vw);max-height:86vh;margin:auto;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#1f282588}dialog .in{padding:22px 26px 24px}dialog h2{font-size:19px;margin-bottom:4px}dialog h3{font-size:14.5px;margin:16px 0 5px}dialog ul{padding-left:18px}dialog li{margin:5px 0}dialog .x{float:right;padding:6px 12px;background:#ece8de;font-weight:600}
+#load{position:fixed;inset:0;background:#eeeae0;display:grid;place-items:center;font-size:16px;z-index:9;transition:opacity .5s}#load.off{opacity:0;pointer-events:none}#tog{display:none}
+@media(max-width:760px){#left{width:min(236px,70vw);top:60px;max-height:calc(100% - 150px);display:none}#left.on{display:flex}#right{top:10px;right:10px;width:210px;max-height:calc(100% - 100px)}#tog{display:block;left:10px;top:10px;padding:11px 14px;font-weight:600}#modes button{padding:11px 13px}#modes{bottom:calc(12px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="Evin üç boyutlu görünümü"></canvas>
+<button id="tog" class="p">Odalar</button>
+<nav id="left" class="p"><header><h1>Sakarya evi</h1><p id="sub">Zemin + 1. kat + bodrum</p></header><canvas id="map" width="472" height="400" hidden></canvas><div id="list"></div></nav>
+<aside id="right" class="p"><details open id="det"><summary>Görünüm</summary>
+<div class="s"><label for="hr">Saat<output id="hrO"></output></label><input id="hr" type="range" min="5" max="23" step="0.25" value="16.5"></div>
+<div class="s"><div class="seg" id="sea"><button data-v="23.4">Haziran</button><button data-v="0">Eylül</button><button data-v="-23.4">Aralık</button></div></div>
+<div class="s"><div class="l">Cephe</div><div class="sw" id="fac"></div></div><div class="s"><div class="l">Çatı</div><div class="sw" id="roo"></div></div><div class="s"><div class="l">Oda zemini</div><div class="seg" id="flo"><button data-v="tile">Seramik</button><button data-v="wood">Ahşap desen</button></div></div>
+<div class="s"><label class="c">Mobilya<input type="checkbox" id="fur" checked></label><label class="c">İç ışıklar<input type="checkbox" id="lam"></label></div>
+<div class="act"><button id="mea" aria-pressed="false">Ölç</button><button id="not">Notlar</button></div></details></aside>
+<div id="hint" class="p" role="status"></div>
+<div id="modes" class="p"><button data-m="out">Dışarıdan</button><button data-m="walk">İçeride gez</button><button data-m="cut">Kat kat</button></div>
+<dialog id="dlg"><div class="in"><button class="x" id="dx">Kapat</button><h2>Modelin dayandığı bilgiler</h2>
+<h3>Mimara sorulması gerekenler</h3><ul>
+<li><b>Otopark rampası:</b> Vaziyet planında 3,00 m %7 ve 7,70 m %20 eğim yazıyor. Bu ikisi toplam 1,75 m iniyor. Sokak kotu −0,20, otopark önü −2,65 olduğu için 2,45 m inmek gerekiyor. Modelde dik kısım yaklaşık %30 oldu.</li>
+<li><b>Pencere yüksekliği:</b> Planda salon ve mutfak doğramaları 250–260 cm yazıyor, kesitlerde yaklaşık 200 cm çizilmiş. Kiriş altı da 250 cm, yani 260 cm sığmıyor. Modelde 250 cm kullanıldı.</li>
+<li><b>3 aksı:</b> Planlarda 2–3 aks arası 275 cm, A-A kesitinde 355 cm. Modelde plan esas alındı.</li>
+<li><b>Bodrum planı yok:</b> Otopark 65,80 m² yazıyor, kesitlerdeki bodrum ise yaklaşık 95 m². Kalan alanın ne olduğu belli değil; model tek hacim gösteriyor.</li>
+<li><b>Giriş sahanlığı:</b> Zemin kat planında 310 cm, vaziyet planında 415 cm uzunlukta. Modelde vaziyet planı esas alındı.</li>
+<li><b>60 cm kot farkı:</b> Girişte ve verandada bahçeden +0,60 kotuna çıkan yeterli basamak çizilmemiş. Modele üçer basamak eklendi.</li>
+<li><b>Misafir / oturma odası (18,75 m²):</b> Çizimde yanlışlıkla “Veranda” yazıyor, etiketi düzeltilmeli. Ayrıca bu odada W7 pencere etiketi var ama pencere çizilmemiş; modelde yok.</li></ul>
+<h3>Çizimden alınanlar</h3><ul><li>Duvarlar, kolonlar, kapı ve pencere yerleri, merdiven, oda ölçüleri, kotlar, kırma çatı, parsel sınırı, istinat duvarları, şev taşı, bahçe merdiveni.</li><li>Mutfak tezgâhı, ada, ocak, eviye, kiler, buzdolabı, portmanto, şömine, klozetler ve giyinme dolabının yerleri.</li></ul>
+<h3>Tahmin ya da öneri olanlar</h3><ul><li>Kuzey yönü: vaziyet planında ok yok, planın üstü kuzey sayıldı. Güneş ve gölgeler buna bağlı.</li><li>Renkler, malzemeler, serbest mobilyalar, bitkiler, veranda gölgeliği ve 1. kat pencere korkulukları.</li><li>Komşu evler arsa fotoğrafına bakılarak yaklaşık yerleştirildi.</li></ul></div></dialog>
+<div id="load">Ev hazırlanıyor…</div>
+<script>/*APP*/</script></body></html>

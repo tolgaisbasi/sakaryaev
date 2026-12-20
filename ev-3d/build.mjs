@@ -1,0 +1,3 @@
+import esbuild from 'esbuild'; import fs from 'node:fs';
+const r = await esbuild.build({ entryPoints: ['src/main.js'], bundle: true, minify: true, format: 'iife', target: 'es2022', loader: { '.bin': 'binary' }, write: false, legalComments: 'none' });
+const js = r.outputFiles[0].text.replaceAll('</script', '<\\/script'); const html = fs.readFileSync('src/index.html', 'utf8').replace('/*APP*/', () => `setTimeout(()=>{try{${js}}catch(e){console.error(e);document.querySelector('#load').textContent='Bu tarayıcı 3D görünümü açamadı. Chrome, Safari ya da Edge ile dene.'}},50)`); fs.writeFileSync('../Evi Gez.html', html); console.log('Evi Gez.html', (html.length / 1e6).toFixed(2), 'MB');

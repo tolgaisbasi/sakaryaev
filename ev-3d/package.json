@@ -1,0 +1,11 @@
+{
+  "name": "sakarya-ev-3d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bake": "RAYS=256 node bake.mjs",
+    "build": "node build.mjs",
+    "all": "npm run bake && npm run build"
+  },
+  "dependencies": { "esbuild": "^0.28.2", "three": "^0.187.0" }
+}
