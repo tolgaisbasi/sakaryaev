@@ -23,11 +23,14 @@ export const ROOMS = [
   { id: 'camasir', lv: 'f', name: 'Çamaşır odası', area: 4.0, rects: [[31, 565, 260, 695], [15, 695, 260, 740]], spot: [235, 585, -42], lamps: [[140, 650]] },
   { id: 'fbanyo', lv: 'f', name: 'Banyo', area: 5.5, wet: 1, rects: [[275, 31, 590, 205]], spot: [560, 185, 222], lamps: [[430, 120]] },
   { id: 'balkon', lv: 'f', name: 'Balkon', out: 1, rects: [], spot: [-70, 520, -60], lamps: [] },
-  { id: 'otopark', lv: 'b', name: 'Otopark', area: 65.8, rects: [[31, 340, 1190, 795], [276, 31, 1190, 340], [31, 795, 405, 1145], [31, 31, 276, 340]], spot: [1140, 430, -97], lamps: [[220, 560], [560, 560], [950, 560], [560, 180], [950, 180], [220, 960]] },
+  // bodrum (planı yok): girişten uzanan otopark şeridi, mutfak altı depo, banyo + misafir odası altı spor salonu (kullanıcı tarifi)
+  { id: 'otopark', lv: 'b', name: 'Otopark', area: 47.5, rects: [[405, 340, 1190, 795], [31, 340, 405, 700], [31, 31, 276, 340]], spot: [1150, 760, -118], lamps: [[200, 520], [620, 565], [960, 565]] },
+  { id: 'spor', lv: 'b', name: 'Spor salonu', area: 28.2, fl: 'rubber', rects: [[276, 31, 1190, 340]], spot: [330, 300, 105], lamps: [[470, 185], [790, 185], [1080, 185]] },
+  { id: 'depo', lv: 'b', name: 'Depo', area: 16.1, rects: [[31, 715, 405, 1145]], spot: [300, 760, -40], lamps: [[218, 930]] },
 ];
 const WET = new Set(ROOMS.filter(r => r.wet).map(r => r.id));
 const WIN = { // açıklıklar: [a0,a1,denizlik,üst kot,kanat,tip]
-  g: { 1: [[300, 350, 175, 225, 1], [450, 530, 0, 250, 1, 'f']], A: [[390, 540, 0, 210, 0, 'door']], 5: [[111, 330, 0, 250, 3]], B: [[845, 1005, 0, 250, 2]], 4: [[465, 655, 0, 250, 2, 'slide'], [765, 925, 0, 250, 2], [975, 1135, 0, 250, 2]], D: [[100, 260, 0, 250, 2], [415, 495, 0, 250, 1], [685, 765, 0, 250, 1]] },
+  g: { 1: [[300, 350, 175, 225, 1]], A: [[390, 540, 0, 210, 0, 'door']], 5: [[111, 330, 0, 250, 3]], B: [[845, 1005, 0, 250, 2]], 4: [[465, 655, 0, 250, 2, 'slide'], [765, 925, 0, 250, 2], [975, 1135, 0, 250, 2]], D: [[100, 260, 0, 250, 2], [415, 495, 0, 250, 1], [685, 765, 0, 250, 1]] },
   f: { 1: [[55, 115, 0, 230, 1, 'r'], [175, 235, 0, 230, 1, 'r'], [300, 350, 175, 225, 1], [629, 680, 175, 225, 1]], A: [[390, 540, 0, 230, 2, 'open']], 5: [[110, 330, 0, 250, 3, 'r']], B: [], 4: [[495, 634, 0, 230, 2, 'r'], [774, 914, 0, 230, 2, 'r'], [984, 1125, 0, 230, 2, 'r']], D: [[415, 495, 0, 230, 1, 'r'], [685, 765, 0, 230, 1, 'r']] },
 };
 const op = list => list.map(o => C(o.slice(0, 4)));
@@ -44,7 +47,7 @@ export function buildModel() {
 
   // ZEMİN – dış
   const g = WIN.g, f = WIN.f;
-  W('g', 0, 0, 436, 31, g[1].slice(0, 1)); W('g', 436, 0, 605, 15, g[1].slice(1)); W('g', 605, 0, 741, 31); W('g', 741, 0, 1220, 15);
+  W('g', 0, 0, 436, 31, g[1].slice(0, 1)); W('g', 436, 0, 605, 15); W('g', 605, 0, 741, 31); W('g', 741, 0, 1220, 15);
   W('g', 0, 31, 31, 695, g.A); W('g', 0, 695, 15, 1145);
   W('g', 0, 1160, 436, 1175, g[5]); W('g', 0, 1145, 60, 1160); W('g', 375, 1145, 436, 1160);
   W('g', 420, 825, 436, 1145, g.B); W('g', 405, 615, 436, 825);
@@ -68,22 +71,36 @@ export function buildModel() {
   W('f', 405, 380, 420, 615, [[430, 520, 0, 220]]); W('f', 31, 550, 275, 565, [[160, 250, 0, 220]]);
   W('f', 260, 565, 275, 740); W('f', 275, 680, 405, 695, [[300, 390, 0, 220]]); W('f', 15, 740, 275, 755); W('f', 725, 355, 740, 810);
   // BODRUM (plan verilmedi: kesitlerden + üst katın taşıyıcı izinden)
-  const conc = 'concrete';
-  W('b', 0, 0, 1220, 31, [], conc); W('b', 0, 31, 31, 1145, [[330, 700, 0, 260]], conc); W('b', 0, 1145, 436, 1175, [], conc); W('b', 405, 825, 436, 1145, [], conc);
-  W('b', 436, 795, 1220, 825, [], conc); W('b', 1190, 31, 1220, 795, [], conc); W('b', 405, 615, 436, 825, [], conc);
-  W('b', 405, 340, 445, 380, [], conc); W('b', 680, 340, 740, 370, [], conc); W('b', 260, 31, 276, 340, [], conc);
+  W('b', 0, 0, 1220, 31); W('b', 0, 31, 31, 1145, [[330, 700, 0, 260]]); W('b', 0, 1145, 436, 1175); W('b', 405, 825, 436, 1145);
+  W('b', 436, 795, 1220, 825); W('b', 1190, 31, 1220, 795); W('b', 405, 615, 436, 825);
+  W('b', 405, 340, 445, 380); W('b', 680, 340, 740, 370); W('b', 260, 31, 276, 340);
+  W('b', 31, 700, 405, 715, [[295, 385, 0, 210]]); // depo duvarı (öneri)
+  // spor salonu cam bölmesi (öneri): siyah profil, cam, kapı üstü vasistas
+  const glassWall = (x0, x1, z0, z1, gaps = []) => { const y0 = KOT.b, y1 = .1, zm = (z0 + z1) / 2, o = { solid: false, collide: false, step: 3 }, segs = []; let cur = x0;
+    for (const [a, b] of gaps) { segs.push([cur, a]); cur = b; B.box('b', 'glass', a, y0 + 2.14, zm - .005, b, y1 - .04, zm + .005, { ...o, step: 9 }); B.box('b', 'black', a, y0 + 2.1, z0 + .02, b, y0 + 2.14, z1 - .02, o); } segs.push([cur, x1]);
+    B.box('b', 'black', x0, y1 - .04, z0, x1, y1, z1, o);
+    for (const [a, b] of segs) { if (b - a < .02) continue; B.box('b', 'black', a, y0, z0, b, y0 + .05, z1, o); const n = Math.max(1, Math.round((b - a) / 1.2)); for (let i = 0; i <= n; i++) { const m = a + (b - a) * i / n; B.box('b', 'black', Math.max(a, m - .022), y0, z0 + .02, Math.min(b, m + .022), y1, z1 - .02, o); }
+      B.box('b', 'glass', a, y0 + .05, zm - .005, b, y1 - .04, zm + .005, { ...o, step: 9 }); B.colliders.push([a, y0, z0, b, y1, z1]); }
+    B.planRects.b.push({ r: [x0, z0, x1, z1], alongX: true, ops: [...segs.map(([a, b]) => [a, b, 0, 2.7]), ...gaps.map(([a, b]) => [a, b, 0, 2.1])] }); };
+  glassWall(2.76, 4.05, 3.4, 3.52, [[2.86, 3.76]]); glassWall(4.45, 6.8, 3.4, 3.52); glassWall(7.4, 11.9, 3.4, 3.52);
+  // süpürgelik
+  const skirt = (x0, z0, x1, z1) => B.box('b', 'skirt', x0, KOT.b, z0, x1, KOT.b + .09, z1, { solid: false, collide: false, step: 2 });
+  skirt(4.36, 7.935, 11.9, 7.95); skirt(11.885, 3.52, 11.9, 7.95); skirt(4.36, 6.15, 4.375, 7.95); skirt(4.035, 6.15, 4.05, 7.0); skirt(.31, 6.985, 2.95, 7.0); skirt(3.85, 6.985, 4.05, 7.0);
+  skirt(2.76, .31, 11.9, .325); skirt(2.76, .31, 2.775, 3.4); skirt(.31, 7.15, .325, 11.45); skirt(.31, 11.435, 4.05, 11.45); skirt(4.035, 7.15, 4.05, 11.45); skirt(.31, 7.15, 2.95, 7.165); skirt(3.85, 7.15, 4.05, 7.165);
+  // spor salonu: doğu duvarında ahşap çıta
+  B.box('b', 'slatBk', 11.893, KOT.b, .45, 11.9, .45, 3.3, { solid: false, collide: false, step: 1 }); for (let z = .5; z + .04 <= 3.26; z += .07) B.box('b', 'oak', 11.855, KOT.b, z, 11.893, .45, z + .04, { solid: false, collide: false, step: 1 });
   // kirişler (35 cm)
-  const beam = (lv, x0, z0, x1, z1) => B.box(lv + 'C', lv === 'b' ? conc : 'ceil', ...C([x0]), H[lv][1] - .35, z0 / 100, x1 / 100, H[lv][1], z1 / 100, { skip: 'U', collide: false });
+  const beam = (lv, x0, z0, x1, z1) => B.box(lv + 'C', 'ceil', ...C([x0]), H[lv][1] - .35, z0 / 100, x1 / 100, H[lv][1], z1 / 100, { skip: 'U', collide: false });
   beam('g', 710, 370, 740, 795); beam('g', 710, 15, 740, 340); beam('g', 31, 340, 405, 370); beam('g', 15, 664, 405, 694);
   beam('f', 31, 340, 405, 370); beam('f', 710, 370, 725, 795); beam('f', 710, 220, 740, 340); beam('f', 740, 340, 954, 370);
-  beam('b', 710, 370, 740, 795); beam('b', 710, 31, 740, 340); beam('b', 31, 340, 405, 370); beam('b', 31, 664, 405, 694); beam('b', 445, 340, 680, 370); beam('b', 740, 340, 1190, 370); beam('b', 405, 380, 435, 615);
+  beam('b', 710, 370, 740, 795); beam('b', 710, 31, 740, 340); beam('b', 31, 340, 405, 370); beam('b', 31, 692, 405, 722); beam('b', 445, 340, 680, 370); beam('b', 740, 340, 1190, 370); beam('b', 405, 380, 435, 615);
 
   /* ---------- döşeme / tavan ---------- */
   const FL = { g: 'floor', f: 'floorUp', b: 'epoxy' };
   for (const r of ROOMS) for (const [x0, z0, x1, z1, n] of r.rects) {
     const c = C([x0, x1, z0, z1]), [ya, yb] = H[r.lv], stair = r.id === 'otopark' && x0 === 31 && z1 === 340 && x1 === 276;
-    B.face(r.lv, r.wet ? 'floorWet' : FL[r.lv], 'y', 1, ya, ...c, .25);
-    if (!stair && !(n && r.id === 'salon')) B.face(r.lv + 'C', r.lv === 'b' ? conc : 'ceil', 'y', -1, yb, ...c, .25);
+    B.face(r.lv, r.fl ?? (r.wet ? 'floorWet' : FL[r.lv]), 'y', 1, ya, ...c, .25);
+    if (!stair && !(n && r.id === 'salon')) B.face(r.lv + 'C', 'ceil', 'y', -1, yb, ...c, .25);
     B.rect(c[0] - .16, c[2] - .16, c[1] + .16, c[3] + .16, ya);
     if (!n) for (const l of []) lamps.push(l);
   }
@@ -96,26 +113,34 @@ export function buildModel() {
   const lining = (lv, x0, z0, x1, z1, ops, h = 2.5) => { const [y0] = H[lv], o = { solid: false, collide: false, step: .25 }, t = 1;
     const L = (a, b, c, d, w) => B.wall(lv, 'wallTile', ...C([a, b, c, d]), y0, y0 + h, op(w ?? []), o);
     L(x0, z0, x1, z0 + t, ops.N); L(x0, z1 - t, x1, z1, ops.S); L(x0, z0, x0 + t, z1, ops.W); L(x1 - t, z0, x1, z1, ops.E); };
-  lining('g', 276, 31, 436, 205, { N: [g[1][0]], S: [[286, 366, 0, 220]], E: [[33, 204, 0, 250]] }); lining('g', 436, 15, 605, 205, { N: [g[1][1]], W: [[17, 204, 0, 250]] });
+  lining('g', 276, 31, 436, 205, { N: [g[1][0]], S: [[286, 366, 0, 220]], E: [[33, 204, 0, 250]] }); lining('g', 436, 15, 605, 205, { W: [[17, 204, 0, 250]] });
   lining('f', 275, 31, 590, 205, { N: [f[1][2]], S: [[440, 520, 0, 220]] }); lining('f', 605, 31, 895, 205, { N: [f[1][3]], S: [[720, 800, 0, 220]] });
 
-  /* ---------- dış cephe (5 cm mantolama + boya) ---------- */
+  /* ---------- dış cephe: kırık beyaz sıva; mutfak kütlesi ve baca traverten görünümlü taş; giriş aksı iki kat ahşap çıta (öneri) ---------- */
   const sk = (lv, side, x0, z0, x1, z1, y0, y1, ops, mat = 'facade') => B.wall(lv, mat, ...C([x0, z0, x1, z1]), y0, y1, ops, { collide: false, step: .5, sill: 'sill' });
+  const inside = (ops, a, b) => ops.filter(q => q[0] >= a - .01 && q[1] <= b + .01);
   for (const lv of ['g', 'f']) {
-    const y0 = lv === 'g' ? .45 : 3.45, y1 = y0 + 3, d = .15, w = WIN[lv], o = l => l.map(q => [q[0] / 100, q[1] / 100, q[2] / 100 + d, q[3] / 100 + d]);
-    sk(lv, 1, -5, -5, 1225, 0, y0, y1, o(w[1])); sk(lv, 'A', -5, 0, 0, 1175, y0, y1, o(w.A)); sk(lv, 5, -5, 1175, 441, 1180, y0, y1, o(w[5]));
-    sk(lv, 'B', 436, 830, 441, 1175, y0, y1, o(w.B)); sk(lv, 4, 436, 825, 1225, 830, y0, y1, o(w[4])); sk(lv, 'D', 1220, 0, 1225, 825, y0, y1, [...o(w.D), ...(lv === 'g' ? [[5.45, 6.35, d, 1.35]] : [])]);
-    // şömine / baca çıkıntısı
+    const y0 = lv === 'g' ? .45 : 3.45, y1 = y0 + 3, d = .15, w = WIN[lv], o = l => l.map(q => [q[0] / 100, q[1] / 100, q[2] / 100 + d, q[3] / 100 + d]), A = o(w.A);
+    const N = o(w[1]); sk(lv, 1, -5, -5, 260, 0, y0, y1, inside(N, -.05, 2.6), 'clad'); sk(lv, 1, 260, -5, 1225, 0, y0, y1, inside(N, 2.6, 12.25));
+    sk(lv, 'A', -5, 0, 0, 310, y0, y1, inside(A, 0, 3.1)); sk(lv, 'A', -5, 310, 0, 620, y0, y1, inside(A, 3.1, 6.2), 'slatBk'); sk(lv, 'A', -5, 620, 0, 825, y0, y1, inside(A, 6.2, 8.25)); sk(lv, 'A', -5, 825, 0, 1175, y0, y1, inside(A, 8.25, 11.75), 'clad');
+    sk(lv, 5, -5, 1175, 441, 1180, y0, y1, o(w[5]), 'clad'); sk(lv, 'B', 436, 830, 441, 1175, y0, y1, o(w.B), 'clad');
+    sk(lv, 4, 436, 825, 1225, 830, y0, y1, o(w[4])); sk(lv, 'D', 1220, 0, 1225, 825, y0, y1, [...o(w.D), ...(lv === 'g' ? [[5.45, 6.35, d, 1.35]] : [])]);
+    // şömine / baca çıkıntısı (taş)
     const yb = lv === 'g' ? -1.6 : 3.45;
-    if (lv === 'g') { B.box(lv, 'facade', 12.5, yb, 5.3, 12.7, y1, 6.5, { step: .5 }); B.box(lv, 'facade', 12.2, yb, 5.25, 12.7, y1, 5.45, { step: .5 }); B.box(lv, 'facade', 12.2, yb, 6.35, 12.7, y1, 6.55, { step: .5 }); B.box(lv, 'brick', 12.2, 1.8, 5.45, 12.5, 3.45, 6.35, { collide: false }); }
-    else B.box(lv, 'facade', 12.2, 3.45, 5.25, 12.7, 6.45, 6.55, { step: .5 });
+    if (lv === 'g') { B.box(lv, 'clad', 12.5, yb, 5.3, 12.7, y1, 6.5, { step: .5 }); B.box(lv, 'clad', 12.2, yb, 5.25, 12.7, y1, 5.45, { step: .5 }); B.box(lv, 'clad', 12.2, yb, 6.35, 12.7, y1, 6.55, { step: .5 }); B.box(lv, 'clad', 12.2, 1.8, 5.45, 12.5, 3.45, 6.35, { collide: false }); }
+    else B.box(lv, 'clad', 12.2, 3.45, 5.25, 12.7, 6.45, 6.55, { step: .5 });
   }
+  // giriş aksı: koyu zemin üstünde dikey ahşap çıtalar (kapı ve balkon kapısı açıklıkları kesilir)
+  const batt = (lv, y0, y1, holes) => { for (let z = 3.13; z + .045 <= 6.19; z += .07) { let cur = y0; const bx = (a, b) => B.box(lv, 'slat', -.095, a, z, -.05, b, z + .045, { solid: false, collide: false, step: 1 });
+    for (const [a, b, lo, hi] of holes) if (z + .045 > a && z < b) { if (lo > cur + .01) bx(cur, lo); cur = Math.max(cur, hi); } if (y1 > cur + .01) bx(cur, y1); } };
+  batt('g', .6, 3.45, [[3.9, 5.4, .6, 2.7]]); batt('f', 3.6, 6.45, [[3.9, 5.4, 3.6, 5.9]]);
   sk('b', 1, -5, -5, 1225, 0, -1.7, .45, [], 'plinth'); sk('b', 'D', 1220, 0, 1225, 825, -1.7, .45, [], 'plinth'); sk('b', 5, -5, 1175, 441, 1180, -.1, .45, [], 'plinth');
   sk('b', 'A', -5, 0, 0, 1175, -2.65, .45, [[3.3, 7, 0, 2.6]], 'plinth');
 
   /* ---------- pencereler ---------- */
   const sides = { 1: ['z', .1], A: ['x', .1], 5: ['z', 11.65], B: ['x', 4.26], 4: ['z', 8.15], D: ['x', 12.1] };
-  const out = { 1: -1, A: -1, 5: 1, B: 1, 4: 1, D: 1 };
+  const out = { 1: -1, A: -1, 5: 1, B: 1, 4: 1, D: 1 }, surf = { 1: -.05, A: -.05, 5: 11.8, B: 4.41, 4: 8.3, D: 12.25 };
+  const boxed = (lv, s, tip) => tip !== 'door' && s !== 'A' && !(lv === 'g' && s === '4'); // zemin kat salon camları pergola altında: kutusuz
   for (const lv of ['g', 'f']) for (const [s, list] of Object.entries(WIN[lv])) for (const [a0, a1, h0, h1, n, tip] of list) {
     if (tip === 'door') continue;
     const [ax, c] = sides[s], y0 = KOT[lv] + h0 / 100, y1 = KOT[lv] + h1 / 100, p = a0 / 100, q = a1 / 100, fr = .055, dp = .035;
@@ -128,15 +153,17 @@ export function buildModel() {
         const L = m1 - m0 - .1; B.box(lv, 'glass', c + .05, y0 + .1, p + .05, c + .05 + L, y1 - .06, p + .062, { step: 9, solid: false, collide: false });
         for (const [u, v, lo, hi] of [[0, .05, y0 + .06, y1 - .06], [L - .05, L, y0 + .06, y1 - .06], [0, L, y0 + .06, y0 + .12], [0, L, y1 - .12, y1 - .06]]) B.box(lv, 'frame', c + .05 + u, lo, p + .04, c + .05 + v, hi, p + .08, { step: 3, solid: false, collide: false }); continue; }
       bx(tip === 'f' ? 'glassF' : 'glass', m0, m1, y0, y1, -.006, .006, { step: 9, solid: false }); }
-    const so = out[s];
-    if (h0) { const d0 = so < 0 ? -.2 : .05, d1 = so < 0 ? -.05 : .2; bx('sill', p - .03, q + .03, y0 - .03, y0, d0, d1); }
-    if (tip === 'r') { const e = so * .13; for (let k = 0; k < 5; k++) bx('iron', p, q, y0 + .14 + k * .19, y0 + .16 + k * .19, e - .01, e + .01); bx('iron', p, q, y0 + .98, y0 + 1.01, e - .02, e + .02); }
+    const so = out[s], bxd = boxed(lv, s, tip);
+    if (h0 && !bxd) { const d0 = so < 0 ? -.2 : .05, d1 = so < 0 ? -.05 : .2; bx('sill', p - .03, q + .03, y0 - .03, y0, d0, d1); }
+    if (bxd) { const f0 = surf[s] - c, f1 = f0 + so * .2, d0 = Math.min(f0, f1), d1 = Math.max(f0, f1), t = .06, o = { solid: false, collide: false, step: 2 }; // antrasit çerçeve kutu
+      bx('frame', p - t, q + t, y1, y1 + t, d0, d1, o); bx('frame', p - t, q + t, y0 - t, y0, d0, d1, o); bx('frame', p - t, p, y0, y1, d0, d1, o); bx('frame', q, q + t, y0, y1, d0, d1, o); }
+    if (tip === 'r') { const e = so * .16, o = { solid: false, collide: false, step: 9 }; bx('glass', p + .02, q - .02, y0 + .06, y0 + .98, e - .006, e + .006, o); bx('frame', p, q, y0 + .98, y0 + 1.02, e - .02, e + .02); bx('frame', p, q, y0, y0 + .06, e - .02, e + .02); }
   }
 
   /* ---------- kapılar ---------- */
   // [kat, açıklık ekseni, sabit koordinat (duvar ortası), a0,a1, menteşe ucu, açılma yönü, tip, duvar kalınlığı]
   const D = (lv, ax, c, a0, a1, hinge, dir, tip = 'ic', t = 15, h = 220) => {
-    const [y0] = H[lv], cc = c / 100, p = a0 / 100, q = a1 / 100, j = .035, th = t / 200 + .012, hh = h / 100, o = { solid: false, collide: false, step: 3 }, m = tip === 'dis' ? 'frame' : 'doorW';
+    const [y0] = H[lv], cc = c / 100, p = a0 / 100, q = a1 / 100, j = .035, th = t / 200 + .012, hh = h / 100, o = { solid: false, collide: false, step: 3 }, m = tip === 'dis' ? 'frame' : tip === 'cam' ? 'black' : 'doorW';
     const bx = (s0, s1, lo, hi) => ax === 'x' ? B.box(lv, m, s0, y0 + lo, cc - th, s1, y0 + hi, cc + th, o) : B.box(lv, m, cc - th, y0 + lo, s0, cc + th, y0 + hi, s1, o);
     bx(p, p + j, 0, hh); bx(q - j, q, 0, hh); bx(p, q, hh - j, hh);
     for (const s of [-1, 1]) { const e0 = s * th, e1 = s * (th + .012), lo = Math.min(e0, e1), hi = Math.max(e0, e1);
@@ -149,6 +176,7 @@ export function buildModel() {
   };
   D('g', 'z', 15.5, 390, 540, 'ana', 1, 'dis', 31, 210); D('g', 'x', 212.5, 286, 366, 0, -1); D('g', 'z', 612.5, 235, 325, 1, 1); D('g', 'z', 412.5, 400, 535, 'cift', 1); D('g', 'x', 622.5, 300, 390, 1, 1);
   D('f', 'x', 212.5, 440, 520, 0, -1); D('f', 'x', 212.5, 720, 800, 0, -1); D('f', 'z', 597.5, 235, 325, 1, 1); D('f', 'z', 962, 230, 310, 1, 1); D('f', 'z', 412.5, 430, 520, 0, 1); D('f', 'x', 557.5, 160, 250, 1, 1); D('f', 'x', 687.5, 300, 390, 1, 1);
+  D('b', 'x', 346, 286, 376, 0, -1, 'cam', 12, 210); D('b', 'x', 707.5, 295, 385, 1, 1);
 
   /* ---------- merdivenler: 18 rıht, 25 cm basamak, ara sahanlık ---------- */
   const stair = (lv, y0, y1) => {
@@ -199,7 +227,7 @@ export function buildModel() {
   const ridge = (a, b) => { const n = Math.round(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) / .36), A = new THREE.Vector3(...a), V = new THREE.Vector3(...b).sub(A), q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), V.clone().normalize());
     for (let i = 0; i < n; i++) B.add('r', 'ridge', new THREE.CylinderGeometry(.085, .105, .4, 10), new THREE.Matrix4().compose(A.clone().addScaledVector(V, (i + .5) / n), q, new THREE.Vector3(1, 1, 1))); };
   ridge(R1, R2); ridge([x0, e, z0], R1); ridge([x0, e, z1], R1); ridge([x1, e, z0], R2); ridge([x1, e, z1], R2); ridge(Q1, Q2); ridge([x0, e, 12.05], Q2); ridge([4.65, e, 12.05], Q2);
-  const baca = (x0, z0, x1, z1, y0, y1, m = 'facade') => { B.box('r', m, x0, y0, z0, x1, y1, z1, { collide: false, step: .6 }); B.box('r', 'fascia', x0 - .06, y1, z0 - .06, x1 + .06, y1 + .07, z1 + .06, { collide: false, step: 1 }); };
+  const baca = (x0, z0, x1, z1, y0, y1, m = 'clad') => { B.box('r', m, x0, y0, z0, x1, y1, z1, { collide: false, step: .6 }); B.box('r', 'fascia', x0 - .06, y1, z0 - .06, x1 + .06, y1 + .07, z1 + .06, { collide: false, step: 1 }); };
   baca(4.4, 7.7, 4.8, 8.1, 6.6, 7.6); baca(12.18, 5.23, 12.72, 6.57, 6.45, 8.2);
   // yağmur inişleri
   for (const [x, z] of [[-.13, -.13], [12.33, -.13], [12.33, 8.2], [-.13, 11.88], [4.49, 11.88]]) B.add('r', 'frame', new THREE.CylinderGeometry(.045, .045, z > 8.5 || z > 8 ? 6.4 : 8, 10), new THREE.Matrix4().makeTranslation(x, z > 8 ? 3.25 : 2.45, z));
@@ -211,13 +239,15 @@ export function buildModel() {
     for (let i = 0; i <= n; i++) B.bar(g, mat, P(i / n, 0), P(i / n, h), .04);
     B.bar(g, mat, P(0, h), P(1, h), .05, .03); B.bar(g, mat, P(0, .1), P(1, .1), .025); const m = Math.round(L / .12); for (let i = 1; i < m; i++) B.bar(g, mat, P(i / m, .1), P(i / m, h), .014);
     B.segs.push([a[0], a[1], b[0], b[1], Math.min(A.y, A.y + V.y), Math.max(A.y, A.y + V.y) + h]); };
+  const grail = (g, a, b, y, h = 1.05) => { const P = dy => [[a[0], y + dy, a[1]], [b[0], y + dy, b[1]]]; // çerçevesiz cam, antrasit alt profil ve küpeşte
+    B.bar(g, 'frame', ...P(.045), .06, .09); B.bar(g, 'glass', ...P(.09 + (h - .13) / 2), .014, h - .13); B.bar(g, 'frame', ...P(h - .02), .05, .04); B.segs.push([a[0], a[1], b[0], b[1], y, y + h]); };
   B.box('g', 'stoneTile', -1.4, .45, 3.1, 0, .6, 7.25, { step: .4 }); B.rect(-1.4, 3.1, .4, 7.25, .6); B.box('g', 'plinth', -1.4, .1, 3.1, -1.15, .45, 7.25, { collide: false });
   for (let i = 0; i < 3; i++) { const z = 7.25 + i * .3, y = .45 - i * .15; B.box('g', 'stoneTile', -1.16, i === 2 ? 0 : 0, z, 0, y, z + .3, { collide: false, step: .4 }); B.rect(-1.16, z, 0, z + .3, y); }
-  rail('g', [-1.37, 3.13], [-1.37, 7.25], .6); rail('g', [-1.37, 3.13], [-.06, 3.13], .6); rail('g', [-1.37, 7.22], [-1.2, 7.22], .6);
-  B.box('f', 'stoneTile', -1.5, 3.45, 3.1, 0, 3.6, 6.2, { step: .4, mats: { D: 'soffit' } }); B.rect(-1.5, 3.1, .4, 6.2, 3.6); rail('f', [-1.46, 3.14], [-1.46, 6.16], 3.6); rail('f', [-1.46, 3.14], [-.06, 3.14], 3.6); rail('f', [-1.46, 6.16], [-.06, 6.16], 3.6);
+  grail('g', [-1.37, 3.13], [-1.37, 7.25], .6); grail('g', [-1.37, 3.13], [-.06, 3.13], .6); grail('g', [-1.37, 7.22], [-1.2, 7.22], .6);
+  B.box('f', 'stoneTile', -1.5, 3.45, 3.1, 0, 3.6, 6.2, { step: .4, mats: { D: 'soffit' } }); B.rect(-1.5, 3.1, .4, 6.2, 3.6); grail('f', [-1.46, 3.14], [-1.46, 6.16], 3.6); grail('f', [-1.46, 3.14], [-.06, 3.14], 3.6); grail('f', [-1.46, 6.16], [-.06, 6.16], 3.6);
   B.box('site', 'plinth', 4.36, -1.7, 8.25, 12.2, .57, 11.75, { step: .6, mats: { U: 'stoneTile' } }); B.box('g', 'stoneTile', 4.36, .57, 8.25, 12.24, .6, 11.78, { step: .4, collide: false, solid: false }); B.rect(4.2, 8.05, 12.2, 11.75, .6);
   for (let i = 0; i < 3; i++) { const z = 11.75 + i * .3, y = .45 - i * .15; B.box('site', 'stoneTile', 4.41, -.1, z, 12.2, y, z + .3, { collide: false, step: .5 }); B.rect(4.41, z, 12.2, z + .3, y); }
-  rail('g', [12.16, 8.35], [12.16, 11.35], .6);
+  grail('g', [12.16, 8.35], [12.16, 11.35], .6);
   // ahşap gölgelik
   for (const x of [7.95, 11.85]) B.box('g', 'timber', x, .6, 11.4, x + .35, 3.12, 11.75, { step: .5 });
   B.box('f', 'timber', 4.41, 3.12, 11.45, 12.2, 3.38, 11.7, { step: .6, collide: false }); B.box('f', 'timber', 4.41, 3.2, 8.3, 12.2, 3.38, 8.4, { step: .6, collide: false });
@@ -277,7 +307,7 @@ export function buildModel() {
 
   const archOrder = B.buckets.size;
   // aydınlatma armatürleri
-  for (const l of lamps) { if (l.room === 'salon' || l.room === 'mutfak' && l.p[0] < 3 || l.room === 'aveb') continue; B.add(l.lv + 'C', 'glow', new THREE.CylinderGeometry(.16, .16, .05, 24), new THREE.Matrix4().makeTranslation(l.p[0], l.p[1] + .115, l.p[2])); }
+  for (const l of lamps) { if (l.room === 'salon' || l.room === 'mutfak' && l.p[0] < 3 || l.room === 'aveb') continue; const lin = l.lv === 'b'; B.add(l.lv + 'C', 'glow', lin ? new THREE.BoxGeometry(1.3, .035, .07) : new THREE.CylinderGeometry(.16, .16, .05, 24), new THREE.Matrix4().makeTranslation(l.p[0], lin ? .43 : l.p[1] + .115, l.p[2])); }
   furnish(B, KOT, ROOMS);
   return { B, doors, lamps, archOrder, zs, zb, yard: { yb } };
 }
