@@ -115,8 +115,21 @@ PAL.forEach(([n, f, c, w, fr], i) => { const b = document.createElement('button'
 const roofMap = mat('roof').map; let mn; const mono = () => mn ??= (() => { const s = roofMap.image, c = document.createElement('canvas'); c.width = c.height = s.width; const x = c.getContext('2d'); x.filter = 'grayscale(1)'; x.drawImage(s, 0, 0); const t = roofMap.clone(); t.image = c; t.needsUpdate = true; return t; })();
 const setRoof = c => { const k = c === '#a9583a', m = mat('roof'); m.map = k ? roofMap : mono(); m.color.set(k ? '#fff' : c).multiplyScalar(k ? 1 : 1.7); m.needsUpdate = true; mat('ridge').color.set(k ? '#9c5236' : c); };
 sw('#roo', [['#4d5153', 'Antrasit'], ['#6b4a3c', 'Kahve'], ['#a9583a', 'Kiremit kırmızısı']], c => setRoof(c)); setRoof('#4d5153'); setPal(0);
-const fl = { tile: { g: mat('floor').map, gr: .34 }, wood: null }; const setFloor = v => { const t = v === 'tile' ? mat('floor') : mat('floorUp'); for (const [k] of Object.entries(groups)) if (k === 'g' || k === 'f') groups[k].children.forEach(m => { if (m.userData.fl || m.material === mats.floor || m.material === mats.floorUp) { m.userData.fl = 1; m.material = t; } }); press('#flo button', b => b.dataset.v === v); touch(); };
-document.querySelectorAll('#flo button').forEach(b => b.onclick = () => setFloor(b.dataset.v));
+// iç yüzey renkleri: antre/koridor/mutfak seramiği, oda ve salon parkesi, banyo seramiği, duvar boyası
+const hs = (h, s, l) => `hsl(${h} ${s}% ${l}%)`, tc = {}, swap = (k, key, f) => { const m = mat(k), t = (tc[key] ??= f()).map; if (m.map === t) return; m.map?.dispose(); m.map = t; m.needsUpdate = true; };
+const SURF = {
+  wal: [['#f1ede4', 'Kırık beyaz'], ['#f7f6f2', 'Saf beyaz'], ['#e7dccb', 'Kum beji'], ['#d9d3ca', 'Sıcak gri'], ['#d2d8c7', 'Adaçayı']],
+  til: [[36, 14, 77, 'Krem'], [37, 30, 73, 'Traverten'], [210, 5, 77, 'Açık gri'], [30, 3, 57, 'Beton gri'], [210, 5, 30, 'Antrasit']],
+  par: [[32, 26, 58, 'Doğal meşe'], [36, 30, 71, 'Açık meşe'], [29, 46, 50, 'Bal rengi meşe'], [24, 30, 32, 'Ceviz'], [32, 8, 56, 'Gri meşe']],
+  bat: [[[40, 14, 87], [34, 8, 62], 'Krem ve taş'], [[0, 0, 93], [210, 5, 30], 'Beyaz ve antrasit'], [[105, 12, 72], [36, 14, 72], 'Adaçayı ve bej'], [[210, 4, 80], [30, 3, 54], 'Gri ve beton']] };
+tc.t0 = { map: mat('floor').map }; tc.p0 = { map: mat('floorUp').map }; tc.w0 = { map: mat('wallTile').map }; tc.f0 = { map: mat('floorWet').map };
+const SET = {
+  wal: i => mat('paint').color.set(SURF.wal[i][0]),
+  til: i => { const [h, s, l] = SURF.til[i]; swap('floor', 't' + i, () => tex.tile(1.2, .6, [h, s, l], 4, 2)); },
+  par: i => { const [h, s, l] = SURF.par[i]; swap('floorUp', 'p' + i, () => tex.wood(h, s, l)); },
+  bat: i => { const [w, f] = SURF.bat[i]; swap('wallTile', 'w' + i, () => tex.tile(.6, .3, w, 6, 3)); swap('floorWet', 'f' + i, () => tex.tile(.6, .6, f, 5, 2)); } };
+const BG = { wal: o => o[0], til: o => hs(o[0], o[1], o[2]), par: o => `repeating-linear-gradient(90deg,${hs(o[0], o[1], o[2])} 0 7px,${hs(o[0], o[1], o[2] - 7)} 7px 9px)`, bat: o => `linear-gradient(135deg,${hs(...o[0])} 0 50%,${hs(...o[1])} 0)` };
+for (const k of Object.keys(SURF)) { const nm = o => o[o.length - 1]; sw('#' + k, SURF[k].map(o => [BG[k](o), nm(o)]), (c, i) => { SET[k](i); $('#' + k + 'O').textContent = nm(SURF[k][i]); }); $('#' + k + 'O').textContent = nm(SURF[k][0]); }
 
 // küçük plan
 const mc = $('#map'), mx = mc.getContext('2d'), K = 31, OX = 62, OZ = 18; function drawMap() { const l = lvOf(W.y); mx.clearRect(0, 0, 472, 400); mx.fillStyle = '#fff'; mx.beginPath(); mx.rect(OX, OZ, 12.2 * K, 8.25 * K); mx.rect(OX, OZ, 4.36 * K, 11.75 * K); mx.fill(); const cur = roomAt(); if (cur) { mx.fillStyle = '#f3d9cc'; for (const [a, b, c, d] of cur.rects) mx.fillRect(OX + a / 100 * K, OZ + b / 100 * K, (c - a) / 100 * K, (d - b) / 100 * K); } if (l === 'g') { mx.strokeStyle = '#b9b2a2'; mx.lineWidth = 2; mx.strokeRect(OX + 4.36 * K, OZ + 8.25 * K, 7.84 * K, 3.5 * K); }
@@ -147,5 +160,5 @@ let dpr = Math.min(devicePixelRatio, small ? 1.5 : 2), acc = 0, cnt = 0, ref = 0
 const adapt = ms => { if (dpr < 0 || ms > 200) return; acc += ms; if (++cnt < 40) return; const m = acc / cnt; acc = cnt = 0; if (ref && m > ref * .88) { setD(Math.min(2, dpr + .5)); dpr = -1; return; } ref = 0; if (m > 23 && dpr > 1) { ref = m; setD(Math.max(1, dpr - .5)); } };
 function draw() { R.render(scene, cam); labs.forEach(place); if (labs.length) declut(); if (ml) place(ml); if (S.mode === 'walk') { drawMap(); const r = roomAt()?.id ?? ''; if (r !== curId) { curId = r; list.querySelectorAll('[data-r]').forEach(b => b.ariaCurrent = b.dataset.r === r); } } frames++; }
 function loop(n) { requestAnimationFrame(loop); const ms = n - last, dt = Math.min(.05, ms / 1000), was = loop.d; last = n; step(n, dt); loop.d = dirty; if (dirty) { if (was) adapt(ms); dirty = false; draw(); } }
-size(); applySun(); if (small) $('#det').open = false; press('#flo button', () => false); setFloor('tile'); setMode('out'); { const f = window.__fast; window.__fast = 1; fly(VIEWS.sokak.p, VIEWS.sokak.t); window.__fast = f; tw = null; } step(performance.now(), .01); draw(); $('#load').classList.add('off'); window.__boot = Math.round(performance.now()); requestAnimationFrame(loop);
-window.__ev = { mats, step, draw, S, W, R, B, doors, cam, orb, VIEWS, ROOMS, KOT, OUTS, setMode, goSpot, applySun, applyVis, setFloor, hitAt, measPt, walkTo, groundAt, push, roomAt, keys, scene, groups, frames: () => frames, snap(n = 40) { for (let i = 0; i < n; i++) step(performance.now() + i * 50, .05); draw(); } };
+size(); applySun(); if (small) $('#det').open = false; setMode('out'); { const f = window.__fast; window.__fast = 1; fly(VIEWS.sokak.p, VIEWS.sokak.t); window.__fast = f; tw = null; } step(performance.now(), .01); draw(); $('#load').classList.add('off'); window.__boot = Math.round(performance.now()); requestAnimationFrame(loop);
+window.__ev = { mats, step, draw, S, W, R, B, doors, cam, orb, VIEWS, ROOMS, KOT, OUTS, setMode, goSpot, applySun, applyVis, SET, hitAt, measPt, walkTo, groundAt, push, roomAt, keys, scene, groups, frames: () => frames, snap(n = 40) { for (let i = 0; i < n; i++) step(performance.now() + i * 50, .05); draw(); } };

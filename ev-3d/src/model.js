@@ -7,12 +7,12 @@ export const KOT = { b: -2.65, g: .6, f: 3.6, top: 6.45 };
 const C = a => a.map(v => v / 100);
 
 export const ROOMS = [
-  { id: 'antre', lv: 'g', name: 'Antre', area: 14.15, rects: [[31, 340, 405, 615]], spot: [70, 470, 90], lamps: [[170, 470], [330, 440]] },
+  { id: 'antre', lv: 'g', name: 'Antre', area: 14.15, fl: 'floor', rects: [[31, 340, 405, 615]], spot: [70, 470, 90], lamps: [[170, 470], [330, 440]] },
   { id: 'salon', lv: 'g', name: 'Salon', area: 35.0, rects: [[436, 355, 1205, 810], [1205, 545, 1250, 635, 'n']], spot: [475, 700, 101], lamps: [[590, 590], [850, 590], [1060, 590]] },
-  { id: 'mutfak', lv: 'g', name: 'Mutfak', area: 21.0, rects: [[15, 630, 405, 1160], [405, 825, 420, 1160, 'n']], spot: [345, 680, -22], lamps: [[236, 875], [236, 975], [330, 720], [330, 1090]] },
+  { id: 'mutfak', lv: 'g', name: 'Mutfak', area: 21.0, fl: 'floor', rects: [[15, 630, 405, 1160], [405, 825, 420, 1160, 'n']], spot: [345, 680, -22], lamps: [[236, 875], [236, 975], [330, 720], [330, 1090]] },
   { id: 'kveranda', lv: 'g', name: 'Misafir / oturma odası', area: 18.75, rects: [[620, 15, 1205, 340]], spot: [665, 280, 112], lamps: [[780, 180], [1060, 180]] },
   { id: 'gbanyo', lv: 'g', name: 'Banyo', area: 6.0, wet: 1, rects: [[276, 15, 605, 205]], spot: [305, 180, 118], lamps: [[440, 115]] },
-  { id: 'gkoridor', lv: 'g', name: 'Koridor', rects: [[276, 220, 605, 340]], spot: [320, 300, 90], lamps: [[440, 280]] },
+  { id: 'gkoridor', lv: 'g', name: 'Koridor', fl: 'floor', rects: [[276, 220, 605, 340]], spot: [320, 300, 90], lamps: [[440, 280]] },
   { id: 'aveb', lv: 'g', name: 'Veranda', area: 27.5, out: 1, rects: [], spot: [500, 1080, 112], lamps: [[660, 1000], [1000, 1000]] },
   { id: 'hol', lv: 'f', name: 'Üst hol', area: 13.5, rects: [[31, 340, 405, 550], [275, 550, 405, 680], [275, 220, 590, 340]], spot: [350, 480, -90], lamps: [[210, 450], [430, 280], [340, 610]] },
   { id: 'ebeveyn', lv: 'f', name: 'Ebeveyn yatak odası', area: 25.2, rects: [[740, 370, 1204, 810], [605, 220, 954, 355], [740, 355, 954, 370, 'n']], spot: [790, 420, 52], lamps: [[970, 590], [780, 285]] },
@@ -20,7 +20,7 @@ export const ROOMS = [
   { id: 'ebanyo', lv: 'f', name: 'Ebeveyn banyosu', area: 5.1, wet: 1, rects: [[605, 31, 895, 205]], spot: [840, 185, 222], lamps: [[750, 120]] },
   { id: 'oda2', lv: 'f', name: 'Oda (13,5 m²)', area: 13.5, rects: [[420, 355, 725, 810]], spot: [465, 480, 30], lamps: [[572, 590]] },
   { id: 'oda1', lv: 'f', name: 'Oda (16,9 m²)', area: 16.9, rects: [[15, 755, 405, 1160], [405, 825, 420, 1160, 'n'], [275, 695, 405, 755]], spot: [335, 800, -24], lamps: [[215, 960]] },
-  { id: 'camasir', lv: 'f', name: 'Çamaşır odası', area: 4.0, rects: [[31, 565, 260, 695], [15, 695, 260, 740]], spot: [235, 585, -42], lamps: [[140, 650]] },
+  { id: 'camasir', lv: 'f', name: 'Çamaşır odası', area: 4.0, fl: 'floorWet', rects: [[31, 565, 260, 695], [15, 695, 260, 740]], spot: [235, 585, -42], lamps: [[140, 650]] },
   { id: 'fbanyo', lv: 'f', name: 'Banyo', area: 5.5, wet: 1, rects: [[275, 31, 590, 205]], spot: [560, 185, 222], lamps: [[430, 120]] },
   { id: 'balkon', lv: 'f', name: 'Balkon', out: 1, rects: [], spot: [-70, 520, -60], lamps: [] },
   // bodrum (planı yok): girişten uzanan otopark şeridi, mutfak altı depo, banyo + misafir odası altı spor salonu (kullanıcı tarifi)
@@ -96,7 +96,7 @@ export function buildModel() {
   beam('b', 710, 370, 740, 795); beam('b', 710, 31, 740, 340); beam('b', 31, 340, 405, 370); beam('b', 31, 692, 405, 722); beam('b', 445, 340, 680, 370); beam('b', 740, 340, 1190, 370); beam('b', 405, 380, 435, 615);
 
   /* ---------- döşeme / tavan ---------- */
-  const FL = { g: 'floor', f: 'floorUp', b: 'epoxy' };
+  const FL = { g: 'floorUp', f: 'floorUp', b: 'epoxy' }; // floor: seramik, floorUp: parke
   for (const r of ROOMS) for (const [x0, z0, x1, z1, n] of r.rects) {
     const c = C([x0, x1, z0, z1]), [ya, yb] = H[r.lv], stair = r.id === 'otopark' && x0 === 31 && z1 === 340 && x1 === 276;
     B.face(r.lv, r.fl ?? (r.wet ? 'floorWet' : FL[r.lv]), 'y', 1, ya, ...c, .25);
