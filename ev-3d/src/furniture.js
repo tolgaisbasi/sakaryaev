@@ -64,7 +64,9 @@ export function furnish(B, KOT, ROOMS) {
   ward(G('g', .955, 6.65), 1.26, 2.45, .68, 2, 'cab'); curtain('g', 'z', 1.11, 3.3, 11.6, -1);
   /* ---- ANTRE: plandaki gömme portmanto ---- */
   ward(G('g', 1.45, 5.86, Math.PI), 2.26, 2.5, .57, 4, 'oak'); rug(G('g', 1.2, 4.65, H), 1.3, 1.9, 'rug2');
-  const kn = G('g', 4.36, 3.4, Math.PI); kn.b('oak', 0, .74, .17, 1.2, .035, .32, .006).b('black', -.55, 0, .17, .025, .74, .28, .003).b('black', .55, 0, .17, .025, .74, .28, .003).b('black', 0, 1.1, .015, .74, 1.0, .02, .01).b('mirror', 0, 1.12, .024, .7, .96, .012, .008).c('potW', .4, .775, .16, .05, .2, .03, 16).col(1.2, .8, .3, 0, .17);
+  // boy aynası antrede, salon kapısının yanındaki duvarda (koridor 1,20 m tam açık kalsın); koridorda yalnızca duvara yaslı ince tablo
+  G('g', 4.05, 5.78, -H).b('black', 0, .12, .012, .62, 1.95, .02, .004).b('mirror', 0, .145, .022, .58, 1.9, .012, .002);
+  G('g', 5.1, 3.4, Math.PI).b('black', 0, 1.15, .01, 1.0, .7, .025, .004).b('art1', 0, 1.18, .024, .94, .64, .006, .002);
   /* ---- ZEMİN BANYO (plandaki yerler) ---- */
   vanity(G('g', 4.05, .32), .75, false); const gm = G('g', 4.05, .32); gm.b('black', 0, 1.2, .016, .6, .9, .02, .004).b('mirror', 0, 1.215, .024, .57, .87, .012, .002); toilet(G('g', 4.36, 2.04, Math.PI)); shower(G('g', 5.58, 1.1), .92, 1.86);
   const sg = G('g', 5.1, 1.1); sg.b('glass', 0, 0, -.3, .01, 2.05, 1.2, .002).b('black', 0, 2.03, -.3, .02, .025, 1.2, .003); const sh = G('g', 5.94, 1.1, -H); sh.c('black', 0, .95, .03, .012, 1.2, .012, 10).b('black', 0, 2.14, .2, .02, .015, .36, .004).c('black', 0, 2.1, .36, .13, .015, .13, 28); G('g', 3.3, 1.95, Math.PI).b('black', -2, 1.1, .02, .5, .02, .02, .004);
@@ -132,7 +134,40 @@ export function furnish(B, KOT, ROOMS) {
   { const k = G('b', .31, 10.75, H); k.b('white', 0, 1.2, .17, .42, .7, .32, .02).b('blackG', 0, 1.38, .335, .12, .06, .01, .003); for (const x of [-.15, -.05, .05, .15]) k.c('brass', x, .85, .17, .011, .35, .011, 8); k.c('white', 0, 2.0, .17, .055, .55, .055, 14).c('white', -.5, .3, .22, .18, .9, .18, 24).c('steel', -.5, 1.2, .22, .19, .02, .19, 24).col(1.0, 1.9, .45, -.25, .2); }
   { const sr = (x0, y0, x1, y1, z) => B.bar('bF', 'steel', [x0, KOT.b + y0, z], [x1, KOT.b + y1, z], .03, .05); for (const z of [8.35, 8.8]) sr(3.55, 0, 4.0, 2.0, z); for (let i = 1; i < 7; i++) { const t = i / 7; B.bar('bF', 'steel', [3.55 + .45 * t, KOT.b + 2.0 * t, 8.35], [3.55 + .45 * t, KOT.b + 2.0 * t, 8.8], .025, .03); } }
   /* ---- ARKA BAHÇE ---- */
-  const Y = (x, z, r = 0) => B.local('siteF', x, -1.55, z, r); { const d = Y(16.9, 3.1); d.b('timber', 0, 0, 0, 3.6, .06, 3.2, .005); for (let i = 0; i < 23; i++) d.b('timber', -1.72 + i * .156, .06, 0, .146, .02, 3.2, .003); const t = B.local('siteF', 16.9, -1.47, 3.1); t.c('timber', 0, .7, 0, .62, .04, .62, 36).c('black', 0, 0, 0, .3, .7, .05, 20).c('brass', 0, .74, 0, .02, 1.6, .02, 10).c('white', 0, 2.1, 0, 1.45, .42, .04, 8).col(1.1, .8, 1.1); for (let i = 0; i < 4; i++) chair(B.local('siteF', 16.9 + Math.sin(i * H + .5) * .95, -1.47, 3.1 + Math.cos(i * H + .5) * .95, i * H + .5 + Math.PI), 'timber'); }
-  { const b = Y(14.0, -5.35); b.b('plinth', 0, 0, 0, 1.9, .88, .7, .01).b('marble', 0, .88, 0, 2.0, .05, .78, .006).b('blackG', .3, .93, 0, .8, .3, .5, .03).col(2, 1, .8); for (let i = 0; i < 3; i++) { const p = Y(6.5 + i * 1.7, -4.9); p.b('timber', 0, 0, 0, 1.3, .4, .8, .01).b('soil', 0, .39, 0, 1.2, .02, .7, .004); for (let k = 0; k < 14; k++) p.s('leaf', -.5 + (k % 7) * .17, .5, (k < 7 ? -.18 : .18), .09, 1, 1 + R() * .9, 1, 7); } }
+  { // çocuk parkı (öneri): dökme kauçuk zemin, salıncak, kaydıraklı kule, gölgelikli kum havuzu; oturma platformundan görülebilir, mangaldan uzak
+    const yb = -1.55, P = (x, y, z) => [x, yb + y, z], bar = (m, a, b, w, h) => B.bar('siteF', m, a, b, w, h), Y = (x, z, r = 0) => B.local('siteF', x, yb, z, r);
+    Y(18.5, -2.1).b('plinth', 0, 0, 0, 6.56, .02, 5.36, .005).b('epdm', 0, .005, 0, 6.4, .03, 5.2, .01);
+    // salıncak: antrasit çelik A çerçeve, düz oturak + kuş yuvası
+    bar('frame', P(15.55, 2.2, -2.2), P(18.45, 2.2, -2.2), .1, .1);
+    for (const x of [15.65, 18.35]) { for (const s of [-1, 1]) bar('frame', P(x, 2.2, -2.2), P(x, 0, -2.2 + s * .95), .075); bar('frame', P(x, .55, -2.2 - .71), P(x, .55, -2.2 + .71), .05); Y(x, -2.2 - .95).col(.12, 2, .12); Y(x, -2.2 + .95).col(.12, 2, .12); }
+    for (const x of [16.1, 16.6]) bar('steel', P(x, 2.15, -2.2), P(x, .45, -2.2), .012);
+    Y(16.35, -2.2).b('tire', 0, .41, 0, .52, .04, .2, .012);
+    const nx = 17.55; for (const [dx, dz] of [[-.42, 0], [.42, 0], [0, -.42], [0, .42]]) bar('steel', P(nx + dx * .25, 2.15, -2.2), P(nx + dx, .52, -2.2 + dz), .012);
+    Y(nx, -2.2).t('frame', 0, .52, 0, .45, .03, H).c('fabB', 0, .49, 0, .43, .025, .43, 28);
+    // kule + paslanmaz kaydırak + merdiven
+    const tw = Y(20.3, -3.5); for (const x of [-.6, .6]) for (const z of [-.6, .6]) tw.b('timber', x, 0, z, .1, 2.35, .1, .01);
+    tw.b('timber', 0, 1.15, 0, 1.3, .06, 1.3, .006);
+    for (let i = 0; i < 9; i++) { tw.b('timber', -.6, 1.25, -.48 + i * .12, .03, .75, .07, .004); tw.b('timber', -.48 + i * .12, 1.25, -.6, .07, .75, .03, .004); }
+    tw.b('timber', -.6, 2.0, 0, .06, .06, 1.3, .006).b('timber', 0, 2.0, -.6, 1.3, .06, .06, .006).b('timber', .6, 2.0, 0, .06, .06, 1.3, .006).b('timber', 0, 2.0, .6, 1.3, .06, .06, .006);
+    for (const s of [-1, 1]) tw.b('frame', 0, 2.55, s * .37, 1.5, .03, .9, .005, s * .54);
+    tw.b('frame', 0, 2.79, 0, 1.52, .05, .08, .01).col(1.3, 2.6, 1.3);
+    for (const dx of [-.26, .26]) { bar('chrome', P(20.3 + dx, 1.36, -2.85), P(20.3 + dx, .46, -.45), .03, .2); bar('chrome', P(20.3 + dx, .46, -.45), P(20.3 + dx, .42, .1), .03, .2); }
+    bar('chrome', P(20.3, 1.2, -2.85), P(20.3, .3, -.45), .5, .03); bar('chrome', P(20.3, .3, -.45), P(20.3, .27, .1), .5, .03);
+    for (const z of [-3.85, -3.15]) bar('timber', P(21.55, 0, z), P(20.95, 1.21, z), .06, .08);
+    for (let i = 1; i < 5; i++) { const t = i / 5; bar('timber', P(21.55 - .6 * t, 1.21 * t, -3.85), P(21.55 - .6 * t, 1.21 * t, -3.15), .035, .035); }
+    // gölgelikli kum havuzu
+    const sb = Y(20.3, 2.3); sb.b('sand', 0, 0, 0, 1.45, .24, 1.45, .004);
+    for (const s of [-1, 1]) { sb.b('timber', 0, 0, s * .75, 1.6, .3, .1, .01).b('timber', s * .75, 0, 0, .1, .3, 1.4, .01); } sb.b('timber', 0, .3, .72, 1.6, .03, .22, .006).b('timber', -.72, .3, 0, .22, .03, 1.4, .006);
+    sb.c('fabC', .3, .24, -.2, .09, .14, .11, 16).b('fabB', -.25, .24, .25, .3, .02, .12, .008);
+    for (const [x, h] of [[-1.1, 2.72], [1.1, 2.32]]) for (const z of [-1.15, 1.15]) sb.c('frame', x, 0, z, .035, h, .035, 10);
+    sb.b('fabA', 0, 2.49, 0, 2.3, .012, 2.36, .004, 0, 0, -.18);
+  }
+  const Y = (x, z, r = 0) => B.local('siteF', x, -1.55, z, r);
+  { // ayrı yemek platformu yerine: çocuk parkına bakan sade bank (ana oturma/yemek alanı veranda)
+    const bn = Y(18.0, 1.3); for (let k = 0; k < 5; k++) bn.b('timber', 0, .43, -.19 + k * .075, 1.8, .035, .065, .006);
+    for (const x of [-.72, .72]) bn.b('frame', x, 0, -.02, .05, .43, .42, .004).b('frame', x, .43, .19, .05, .42, .04, .004);
+    for (const y of [.6, .74]) bn.b('timber', 0, y, .2, 1.8, .09, .03, .006); bn.col(1.8, .85, .5); }
+  { // mangal: veranda basamaklarının doğu ucunda, taş zemin üstünde; arkası şeve, pişiren alt bahçeyi (çocuk parkını) görür
+    B.local('siteF', 13.75, 0, 12.75).b('stoneTile', 0, -.01, 0, 2.6, .03, 1.6, .004); const b = B.local('siteF', 13.75, .02, 12.4); b.b('plinth', 0, 0, 0, 1.9, .88, .7, .01).b('marble', 0, .88, 0, 2.0, .05, .78, .006).b('blackG', .3, .93, 0, .8, .3, .5, .03).col(2, 1, .8); for (let i = 0; i < 3; i++) { const p = Y(6.5 + i * 1.7, -4.9); p.b('timber', 0, 0, 0, 1.3, .4, .8, .01).b('soil', 0, .39, 0, 1.2, .02, .7, .004); for (let k = 0; k < 14; k++) p.s('leaf', -.5 + (k % 7) * .17, .5, (k < 7 ? -.18 : .18), .09, 1, 1 + R() * .9, 1, 7); } }
 
 }
