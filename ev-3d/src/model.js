@@ -8,20 +8,20 @@ const C = a => a.map(v => v / 100);
 
 export const ROOMS = [
   { id: 'antre', lv: 'g', name: 'Antre', area: 14.15, fl: 'floor', rects: [[31, 340, 405, 615]], spot: [70, 470, 90], lamps: [[170, 470], [330, 440]] },
-  { id: 'salon', lv: 'g', name: 'Salon', area: 35.0, rects: [[436, 355, 1205, 810], [1205, 545, 1250, 635, 'n']], spot: [475, 700, 101], lamps: [[590, 590], [850, 590], [1060, 590]] },
+  { id: 'salon', lv: 'g', name: 'Salon', area: 35.0, fl: 'floorHB', rects: [[436, 355, 1205, 810], [1205, 545, 1250, 635, 'n'], [420, 380, 436, 615]], spot: [462, 480, 72], lamps: [[595, 590, 1.05], [850, 590], [1060, 590], [500, 440], [670, 750]] },
   { id: 'mutfak', lv: 'g', name: 'Mutfak', area: 21.0, fl: 'floor', rects: [[15, 630, 405, 1160], [405, 825, 420, 1160, 'n']], spot: [345, 680, -22], lamps: [[236, 875], [236, 975], [330, 720], [330, 1090]] },
-  { id: 'kveranda', lv: 'g', name: 'Misafir / oturma odası', area: 18.75, rects: [[620, 15, 1205, 340]], spot: [665, 280, 112], lamps: [[780, 180], [1060, 180]] },
+  { id: 'kveranda', lv: 'g', name: 'Misafir / oturma odası', area: 18.75, fl: 'floorHB', rects: [[620, 15, 1205, 340]], spot: [690, 215, 88], lamps: [[780, 180], [1060, 180]] },
   { id: 'gbanyo', lv: 'g', name: 'Banyo', area: 6.0, wet: 1, rects: [[276, 15, 605, 205]], spot: [305, 180, 118], lamps: [[440, 115]] },
   { id: 'gkoridor', lv: 'g', name: 'Koridor', fl: 'floor', rects: [[276, 220, 605, 340]], spot: [320, 300, 90], lamps: [[440, 280]] },
   { id: 'aveb', lv: 'g', name: 'Veranda', area: 27.5, out: 1, rects: [], spot: [500, 1080, 112], lamps: [[660, 1000], [1000, 1000]] },
   { id: 'hol', lv: 'f', name: 'Üst hol', area: 13.5, rects: [[31, 340, 405, 550], [275, 550, 405, 680], [275, 220, 590, 340]], spot: [350, 480, -90], lamps: [[210, 450], [430, 280], [340, 610]] },
   { id: 'ebeveyn', lv: 'f', name: 'Ebeveyn yatak odası', area: 25.2, rects: [[740, 370, 1204, 810], [605, 220, 954, 355], [740, 355, 954, 370, 'n']], spot: [790, 420, 52], lamps: [[970, 590], [780, 285]] },
   { id: 'giyinme', lv: 'f', name: 'Giyinme odası', area: 9.0, rects: [[909, 15, 1204, 205], [970, 205, 1204, 355]], spot: [1010, 320, 170], lamps: [[1070, 130], [1070, 270]] },
-  { id: 'ebanyo', lv: 'f', name: 'Ebeveyn banyosu', area: 5.1, wet: 1, rects: [[605, 31, 895, 205]], spot: [840, 185, 222], lamps: [[750, 120]] },
+  { id: 'ebanyo', lv: 'f', name: 'Ebeveyn banyosu', area: 5.1, wet: 1, rects: [[605, 31, 895, 205]], spot: [745, 188, 128], lamps: [[750, 120]] },
   { id: 'oda2', lv: 'f', name: 'Oda (13,5 m²)', area: 13.5, rects: [[420, 355, 725, 810]], spot: [465, 480, 30], lamps: [[572, 590]] },
   { id: 'oda1', lv: 'f', name: 'Oda (16,9 m²)', area: 16.9, rects: [[15, 755, 405, 1160], [405, 825, 420, 1160, 'n'], [275, 695, 405, 755]], spot: [335, 800, -24], lamps: [[215, 960]] },
-  { id: 'camasir', lv: 'f', name: 'Çamaşır odası', area: 4.0, fl: 'floorWet', rects: [[31, 565, 260, 695], [15, 695, 260, 740]], spot: [235, 585, -42], lamps: [[140, 650]] },
-  { id: 'fbanyo', lv: 'f', name: 'Banyo', area: 5.5, wet: 1, rects: [[275, 31, 590, 205]], spot: [560, 185, 222], lamps: [[430, 120]] },
+  { id: 'camasir', lv: 'f', name: 'Çamaşır odası', area: 4.0, fl: 'floorWet', rects: [[31, 565, 260, 695], [15, 695, 260, 740]], spot: [200, 578, -26], lamps: [[140, 650]] },
+  { id: 'fbanyo', lv: 'f', name: 'Banyo', area: 5.5, wet: 1, rects: [[275, 31, 590, 205]], spot: [492, 122, -112], lamps: [[430, 120]] },
   { id: 'balkon', lv: 'f', name: 'Balkon', out: 1, rects: [], spot: [-70, 520, -60], lamps: [] },
   // bodrum (planı yok): girişten uzanan otopark şeridi, mutfak altı depo, banyo + misafir odası altı spor salonu (kullanıcı tarifi)
   { id: 'otopark', lv: 'b', name: 'Otopark', area: 47.5, rects: [[405, 340, 1190, 795], [31, 340, 405, 700], [31, 31, 276, 340]], spot: [1150, 760, -118], lamps: [[200, 520], [620, 565], [960, 565]] },
@@ -83,6 +83,10 @@ export function buildModel() {
       B.box('b', 'glass', a, y0 + .05, zm - .005, b, y1 - .04, zm + .005, { ...o, step: 9 }); B.colliders.push([a, y0, z0, b, y1, z1]); }
     B.planRects.b.push({ r: [x0, z0, x1, z1], alongX: true, ops: [...segs.map(([a, b]) => [a, b, 0, 2.7]), ...gaps.map(([a, b]) => [a, b, 0, 2.1])] }); };
   glassWall(2.76, 4.05, 3.4, 3.52, [[2.86, 3.76]]); glassWall(4.45, 6.8, 3.4, 3.52); glassWall(7.4, 11.9, 3.4, 3.52);
+  // iç mekân süpürgeliği (zemin ve 1. kat): duvar tabanlarının odaya bakan yüzleri; ıslak hacim ve kapı boşlukları hariç
+  { const N0 = B.solids.length; for (const lv of ['g', 'f']) { const y = KOT[lv], S0 = B.solids.slice(0, N0).filter(s => Math.abs(s[1] - y) < .01 && s[4] > y + .2), dry = ROOMS.filter(r => r.lv === lv && !r.wet && r.id !== 'camasir').flatMap(r => r.rects.map(q => q.slice(0, 4).map(v => v / 100))), inR = (x, z) => dry.some(q => x > q[0] - .002 && x < q[2] + .002 && z > q[1] - .002 && z < q[3] + .002) || lv === 'g' && x > 2.6 && x < 2.76 && z > 3.1 && z < 3.4, inS = (x, z) => S0.some(q => x > q[0] && x < q[3] && z > q[2] && z < q[5]);
+      for (const q of S0) for (const [ax, c, s, a0, a1] of [['x', q[0], -1, q[2], q[5]], ['x', q[3], 1, q[2], q[5]], ['z', q[2], -1, q[0], q[3]], ['z', q[5], 1, q[0], q[3]]]) { let run = null; const n = Math.max(1, Math.round((a1 - a0) / .05)), end = b => { if (run !== null && b - run > .03) { const lo = Math.min(c, c + s * .014), hi = Math.max(c, c + s * .014); ax === 'x' ? B.box(lv, 'base', lo, y, run, hi, y + .09, b, { solid: false, collide: false, step: .4, skip: 'D' }) : B.box(lv, 'base', run, y, lo, b, y + .09, hi, { solid: false, collide: false, step: .4, skip: 'D' }); } run = null; };
+        for (let i = 0; i < n; i++) { const t = a0 + (i + .5) * (a1 - a0) / n, x = ax === 'x' ? c + s * .03 : t, z = ax === 'x' ? t : c + s * .03, ok = inR(x, z) && !inS(x, z); if (ok && run === null) run = a0 + i * (a1 - a0) / n; if (!ok) end(a0 + i * (a1 - a0) / n); } end(a1); } } }
   // süpürgelik
   const skirt = (x0, z0, x1, z1) => B.box('b', 'skirt', x0, KOT.b, z0, x1, KOT.b + .09, z1, { solid: false, collide: false, step: 2 });
   skirt(4.36, 7.935, 11.9, 7.95); skirt(11.885, 3.52, 11.9, 7.95); skirt(4.36, 6.15, 4.375, 7.95); skirt(4.035, 6.15, 4.05, 7.0); skirt(.31, 6.985, 2.95, 7.0); skirt(3.85, 6.985, 4.05, 7.0);
@@ -96,7 +100,7 @@ export function buildModel() {
   beam('b', 710, 370, 740, 795); beam('b', 710, 31, 740, 340); beam('b', 31, 340, 405, 370); beam('b', 31, 692, 405, 722); beam('b', 445, 340, 680, 370); beam('b', 740, 340, 1190, 370); beam('b', 405, 380, 435, 615);
 
   /* ---------- döşeme / tavan ---------- */
-  const FL = { g: 'floorUp', f: 'floorUp', b: 'epoxy' }; // floor: seramik, floorUp: parke
+  const FL = { g: 'floorHB', f: 'floorUp', b: 'epoxy' }; // floor: seramik, floorUp: parke
   for (const r of ROOMS) for (const [x0, z0, x1, z1, n] of r.rects) {
     const c = C([x0, x1, z0, z1]), [ya, yb] = H[r.lv], stair = r.id === 'otopark' && x0 === 31 && z1 === 340 && x1 === 276;
     B.face(r.lv, r.fl ?? (r.wet ? 'floorWet' : FL[r.lv]), 'y', 1, ya, ...c, .25);
@@ -105,7 +109,9 @@ export function buildModel() {
     if (!n) for (const l of []) lamps.push(l);
   }
   B.face('fC', 'ceil', 'y', -1, 6.45, .31, 2.6, .31, 3.4, .25); // merdiven üstü
-  for (const r of ROOMS) for (const [lx, lz] of r.lamps) lamps.push({ lv: r.lv, p: [lx / 100, H[r.lv][1] - (r.out ? .45 : .14), lz / 100], k: r.lv === 'b' ? .8 : r.wet ? .75 : 1, room: r.id });
+  for (const r of ROOMS) for (const [lx, lz, k = 1] of r.lamps) lamps.push({ lv: r.lv, p: [lx / 100, H[r.lv][1] - (r.out ? .75 : r.id === 'ebeveyn' || r.id === 'salon' ? .55 : .3), lz / 100], k: k * (r.id === 'ebeveyn' ? 1.1 : 1) * (r.lv === 'b' ? .8 : r.wet ? .75 : r.out ? .8 : .9), room: r.id });
+  // cephe ve bahçe ışıkları (gece): saçak spotları, giriş aplikleri, yol ışıkları
+  const SOF = [[.55, 12.1], [3.82, 12.1], [7.04, 8.62], [9.49, 8.62], [11.72, 8.62], [12.58, 1.5], [12.58, 3.3], [12.58, 6.72], [-.36, 1.9], [-.36, 7.6], [-.36, 10.3], [4.74, 9.9], [2.6, -.36], [7.2, -.36], [10.5, -.36]]; for (const [x, z] of SOF) lamps.push({ lv: 'r', p: [x, 6.3, z], k: 1.1, room: 'sacak' }); for (const [x, y, z, k] of [[-.32, 2.75, 3.62, .3], [-.32, 2.75, 5.68, .3], [-.32, 2.05, 3.62, .3], [-.32, 2.05, 5.68, .3], [-.8, 3.2, 4.65, .5], [2.45, .55, 15.2, .22], [5.2, .55, 14.35, .22], [8.95, .55, 13.3, .22], [11.6, .55, 14.25, .22], [14.8, .55, 14.05, .22], [18.25, .55, 12.4, .22], [-.9, .55, 9.2, .22], [-.9, .55, 12.6, .22], [-3.4, 1.2, 5, .8]]) lamps.push({ lv: 's', p: [x, y, z], k, room: 'dis' });
   // merdiven boşluğu alınları
   for (const [lv, y] of [['g', .45], ['f', 3.45]]) { B.face(lv, 'paint', 'z', -1, 3.4, .31, 2.6, y, y + .15, .3); B.face(lv, 'paint', 'z', 1, .31, .31, 2.6, y, y + .15, .3); B.face(lv, 'paint', 'x', 1, .31, .31, 3.4, y, y + .15, .3); B.face(lv, 'paint', 'x', -1, 2.6, .31, 3.4, y, y + .15, .3); }
 
@@ -130,6 +136,7 @@ export function buildModel() {
     if (lv === 'g') { B.box(lv, 'clad', 12.5, yb, 5.3, 12.7, y1, 6.5, { step: .5 }); B.box(lv, 'clad', 12.2, yb, 5.25, 12.7, y1, 5.45, { step: .5 }); B.box(lv, 'clad', 12.2, yb, 6.35, 12.7, y1, 6.55, { step: .5 }); B.box(lv, 'clad', 12.2, 1.8, 5.45, 12.5, 3.45, 6.35, { collide: false }); }
     else B.box(lv, 'clad', 12.2, 3.45, 5.25, 12.7, 6.45, 6.55, { step: .5 });
   }
+  B.box('g', 'frame', 4.41, 3.43, 8.3, 12.25, 3.47, 8.312, { solid: false, collide: false, step: 2 }); B.box('g', 'frame', 12.25, 3.43, 0, 12.262, 3.47, 8.3, { solid: false, collide: false, step: 2 }); B.box('g', 'frame', 2.6, 3.43, -.062, 12.25, 3.47, -.05, { solid: false, collide: false, step: 2 });
   // giriş aksı: koyu zemin üstünde dikey ahşap çıtalar (kapı ve balkon kapısı açıklıkları kesilir)
   const batt = (lv, y0, y1, holes) => { for (let z = 3.13; z + .045 <= 6.19; z += .07) { let cur = y0; const bx = (a, b) => B.box(lv, 'slat', -.095, a, z, -.05, b, z + .045, { solid: false, collide: false, step: 1 });
     for (const [a, b, lo, hi] of holes) if (z + .045 > a && z < b) { if (lo > cur + .01) bx(cur, lo); cur = Math.max(cur, hi); } if (y1 > cur + .01) bx(cur, y1); } };
@@ -203,6 +210,7 @@ export function buildModel() {
     B.colliders.push([1.33, y0, 1.4, 1.6, y1 + 1, 3.39]);
   };
   stair('g', KOT.g, KOT.f); stair('b', KOT.b, KOT.g);
+  B.colliders.push([.31, KOT.b, .31, 1.33, KOT.b + 1.2, 3.55], [1.33, KOT.b, .31, 2.6, KOT.b + 1.05, 1.3], [.31, KOT.g, 3.36, 1.33, KOT.g + .2, 3.38]);
   // üst kat merdiven boşluğu korkuluğu
   B.box('f', 'tread', 1.6, KOT.f + .92, 3.4, 2.6, KOT.f + .99, 3.45, { solid: false, step: 3 }); for (let x = 1.7; x < 2.6; x += .11) B.box('f', 'tread', x - .012, KOT.f, 3.413, x + .012, KOT.f + .92, 3.437, { solid: false, collide: false, step: 3 });
   B.colliders.push([1.6, KOT.f, 3.38, 2.6, KOT.f + 1, 3.47]);
@@ -249,9 +257,9 @@ export function buildModel() {
   for (let i = 0; i < 3; i++) { const z = 11.75 + i * .3, y = .45 - i * .15; B.box('site', 'stoneTile', 4.41, -.1, z, 12.2, y, z + .3, { collide: false, step: .5 }); B.rect(4.41, z, 12.2, z + .3, y); }
   grail('g', [12.16, 8.35], [12.16, 11.35], .6);
   // ahşap gölgelik
-  for (const x of [7.95, 11.85]) B.box('g', 'timber', x, .6, 11.4, x + .35, 3.12, 11.75, { step: .5 });
-  B.box('f', 'timber', 4.41, 3.12, 11.45, 12.2, 3.38, 11.7, { step: .6, collide: false }); B.box('f', 'timber', 4.41, 3.2, 8.3, 12.2, 3.38, 8.4, { step: .6, collide: false });
-  for (let x = 4.5; x < 12.2; x += .166) B.box('f', 'timber', x, 3.38, 8.3, x + .05, 3.52, 12, { step: 1.2, collide: false });
+  for (const x of [7.95, 11.85]) B.box('g', 'clad', x, .6, 11.4, x + .35, 3.12, 11.75, { step: .4 });
+  B.box('f', 'frame', 4.41, 3.12, 11.4, 12.24, 3.36, 11.75, { step: .6, collide: false }); B.box('f', 'frame', 4.41, 3.16, 8.3, 12.24, 3.36, 8.38, { step: .6, collide: false }); B.box('f', 'frame', 12.16, 3.16, 8.38, 12.24, 3.36, 11.4, { step: .6, collide: false }); B.box('f', 'frame', 8.08, 3.16, 8.38, 8.16, 3.36, 11.4, { step: .6, collide: false }); B.box('g', 'glow', 4.5, 3.112, 11.56, 12.1, 3.12, 11.58, { step: 3, collide: false, solid: false });
+  for (let x = 4.46; x < 12.2; x += .14) B.box('f', 'timber', x, 3.36, 8.3, x + .045, 3.5, 11.85, { step: 1.0, collide: false });
 
   /* ---------- parsel ---------- */
   const S = 'site', zs = x => 18.17 - (x + 5.7) * .0567, zb = x => -6.83 + (x + 4.1) * .066, yb = -1.55, low = -4.4;
@@ -261,7 +269,8 @@ export function buildModel() {
   top('pave', [-1.16, 0, 7.5], [0, 0, 7.5], [0, 0, 11.75], [-1.16, 0, 11.75]); top('pave', [-1.16, 0, 11.75], [0, 0, 11.75], [0, 0, zs(0)], [-1.16, 0, zs(-1.16)]);
   top('pave', [0, .02, 14.6], [8.6, .02, 14.6], [8.6, .02, 15.9], [0, .02, 15.9]); top('pave', [.8, .025, 15.9], [2.1, .025, 15.9], [2.1, .025, zs(2.1)], [.8, .025, zs(.8)]); top('pave', [7.3, .02, 12.65], [8.6, .02, 12.65], [8.6, .02, 14.6], [7.3, .02, 14.6]);
   top('pave', [8.6, .02, 14.6], [17.9, .02, 14.1], [17.9, .02, 15.3], [8.6, .02, 15.9]); top('pave', [16.72, .02, 11.46], [17.92, .02, 11.46], [17.9, .02, 14.1], [16.72, .02, 14.16]);
-  B.surfaces.push((x, z) => x > -1.2 && x < 22.6 && z < zs(x) + .2 && (z > 11.75 || (x < 0 && z > 7.5)) && z > (x > 12.2 ? 11.75 - (x - 12.2) * .057 : 0) ? 0 : null);
+  B.surfaces.push((x, z) => x > -1.2 && x < 22.6 && z < zs(x) + .2 && (z > 11.75 || x > 12.2 || (x < 0 && z > 7.5)) && z > (x > 12.2 ? 11.72 - (x - 12.2) * .057 : 0) - (x > 16.72 && x < 17.92 ? .02 : 0) ? 0 : null);
+  top('pebble', [4.41, .03, 12.65], [12.2, .03, 12.65], [12.2, .03, 13.25], [4.41, .03, 13.25]); top('pebble', [0, .03, 11.8], [4.41, .03, 11.8], [4.41, .03, 12.25], [0, .03, 12.25]); top('pebble', [12.25, -1.53, .1], [13.7, -1.53, .1], [13.7, -1.53, 9.0], [12.25, -1.53, 9.0]); top('pebble', [0, -1.53, -.95], [12.3, -1.53, -.95], [12.3, -1.53, -.05], [0, -1.53, -.05]);
   // şev taşı (yonca: 0.00 → -1.55)
   const zt = x => 11.75 - (x - 12.2) * .057, zd = x => 9.32 - (x - 12.2) * .057;
   for (const [a, b] of [[12.2, 16.72], [17.92, 22.35]]) { B.quad(S, 'rubble', [a, 0, zt(a)], [b, 0, zt(b)], [b, yb, zd(b)], [a, yb, zd(a)], [0, 1, -1], .6, 'uv'); }
@@ -307,7 +316,7 @@ export function buildModel() {
 
   const archOrder = B.buckets.size;
   // aydınlatma armatürleri
-  for (const l of lamps) { if (l.room === 'salon' || l.room === 'mutfak' && l.p[0] < 3 || l.room === 'aveb') continue; const lin = l.lv === 'b'; B.add(l.lv + 'C', 'glow', lin ? new THREE.BoxGeometry(1.3, .035, .07) : new THREE.CylinderGeometry(.16, .16, .05, 24), new THREE.Matrix4().makeTranslation(l.p[0], lin ? .43 : l.p[1] + .115, l.p[2])); }
+  for (const l of lamps) { if (l.room === 'sacak') { B.add('r', 'black', new THREE.CylinderGeometry(.05, .05, .02, 20), new THREE.Matrix4().makeTranslation(l.p[0], 6.442, l.p[2])); B.add('r', 'glow', new THREE.CylinderGeometry(.036, .036, .01, 16), new THREE.Matrix4().makeTranslation(l.p[0], 6.434, l.p[2])); continue; } if (l.room === 'dis' || !['gkoridor', 'camasir'].includes(l.room) && l.lv !== 'b') continue; const lin = l.lv === 'b'; B.add(l.lv + 'C', 'glow', lin ? new THREE.BoxGeometry(1.3, .035, .07) : new THREE.CylinderGeometry(.11, .11, .02, 28), new THREE.Matrix4().makeTranslation(l.p[0], lin ? .43 : l.p[1] + .148, l.p[2])); }
   furnish(B, KOT, ROOMS);
   return { B, doors, lamps, archOrder, zs, zb, yard: { yb } };
 }
